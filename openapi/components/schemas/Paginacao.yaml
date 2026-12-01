@@ -1,0 +1,15 @@
+type: object
+required:
+  - limite
+  - proximo_cursor
+properties:
+  limite:
+    type: integer
+    description: Itens por página usados nesta resposta.
+    example: 100
+  proximo_cursor:
+    type:
+      - string
+      - 'null'
+    description: Cursor da próxima página. `null` quando não há mais páginas.
+    example: eyJpIjoiMjAyNi0xMi0wMVQwMzowMDowMFoifQ

@@ -1,0 +1,7 @@
+name: unidade_id
+in: query
+required: false
+description: Devolve só os equipamentos desta unidade. Precisa ser uma unidade da conta.
+schema:
+  type: string
+example: Xy7Qk2LmN9pR4sT6uV8w

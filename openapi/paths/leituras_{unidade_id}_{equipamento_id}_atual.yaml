@@ -1,0 +1,31 @@
+get:
+  tags:
+    - Leituras
+  operationId: leituraAtualDoEquipamento
+  summary: Leitura atual do equipamento
+  description: Última leitura de cada grupo de um equipamento da unidade.
+  parameters:
+    - $ref: ../components/parameters/unidade_id.yaml
+    - $ref: ../components/parameters/equipamento_id.yaml
+  responses:
+    '200':
+      description: Última leitura do equipamento.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/RespostaLeituraAtual.yaml
+          examples:
+            LeituraAtualDoEquipamento:
+              $ref: ../components/examples/LeituraAtualDoEquipamento.yaml
+    '401':
+      $ref: ../components/responses/NaoAutenticado.yaml
+    '403':
+      $ref: ../components/responses/AcessoBloqueado.yaml
+    '404':
+      $ref: ../components/responses/NaoEncontrado.yaml
+    '429':
+      $ref: ../components/responses/LimiteExcedido.yaml
+    '500':
+      $ref: ../components/responses/ErroInterno.yaml
+    '503':
+      $ref: ../components/responses/Indisponivel.yaml

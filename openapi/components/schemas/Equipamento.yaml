@@ -1,0 +1,34 @@
+type: object
+description: Equipamento monitorado (uma ressonância magnética).
+required:
+  - DeviceID
+  - account
+  - unity
+  - mrSerial
+properties:
+  DeviceID:
+    type: string
+    description: >-
+      ID do equipamento no MR Monitor. É o mesmo `DeviceID` de todas as leituras
+      e alertas, e não muda quando o gateway é trocado.
+    example: a1b2c3d4e5f60718293a4b5c6d7e8f90
+  account:
+    type: string
+    example: Ab3Cd5Ef7Gh9Ij1Kl2Mn
+    description: ID da conta do cliente no MR Monitor.
+  unity:
+    type: string
+    description: ID da unidade do equipamento.
+    example: Xy7Qk2LmN9pR4sT6uV8w
+  mrSerial:
+    type: string
+    description: Número de série do equipamento de ressonância.
+    example: '99999'
+  modality:
+    type:
+      - string
+      - 'null'
+    description: >-
+      Texto livre do cadastro (ex.: "RM", "Magnetom Espree"). `null` quando não
+      foi cadastrado.
+    example: RM

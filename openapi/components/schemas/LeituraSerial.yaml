@@ -1,0 +1,18 @@
+description: >-
+  Comunicação entre o gateway e a Msup, enviada a cada 60 s. Aqui o `Timestamp`
+  é a última vez que a Msup mandou dados e o `ServerTimestamp` é o último envio
+  deste status.
+allOf:
+  - $ref: ./Horarios.yaml
+  - type: object
+    properties:
+      Connection:
+        type: string
+        example: msup
+        description: Conexão monitorada. Hoje sempre `msup`.
+      Connected:
+        type: boolean
+        example: true
+        description: >-
+          `true` se a Msup mandou dados recentemente; `false` se está em
+          silêncio há mais que o tempo configurado para o equipamento.

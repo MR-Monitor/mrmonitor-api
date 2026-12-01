@@ -1,0 +1,10 @@
+name: data_fim
+in: query
+required: false
+description: |
+  Fim do período (excluído), RFC 3339 com fuso. Padrão: o momento da
+  requisição.
+schema:
+  type: string
+  format: date-time
+example: '2026-12-02T00:00:00-03:00'

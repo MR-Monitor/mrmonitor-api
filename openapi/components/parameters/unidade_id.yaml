@@ -1,0 +1,7 @@
+name: unidade_id
+in: path
+required: true
+description: ID da unidade (`id` de `GET /unidades`). Precisa ser uma unidade da conta da chave.
+schema:
+  type: string
+example: Xy7Qk2LmN9pR4sT6uV8w

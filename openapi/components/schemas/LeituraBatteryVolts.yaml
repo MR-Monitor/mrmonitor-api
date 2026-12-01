@@ -1,0 +1,15 @@
+description: >-
+  Teste de bateria da Msup. O gateway envia uma leitura quando cada teste
+  termina, com a tensão que a Msup informou no fim do teste.
+allOf:
+  - $ref: ./Horarios.yaml
+  - type: object
+    properties:
+      RealBatteryVolts:
+        type:
+          - number
+          - 'null'
+        description: >-
+          Tensão da bateria no fim do teste (V). É a mesma medida de
+          `mr.BatteryVolts`, mas registrada uma vez por teste.
+        example: 24.2

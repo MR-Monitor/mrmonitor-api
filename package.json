@@ -1,0 +1,18 @@
+{
+  "name": "mrmonitor-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contrato OpenAPI da API externa do MR Monitor (documentação com Redocly)",
+  "scripts": {
+    "lint": "redocly lint",
+    "bundle": "redocly bundle mrmonitor@v1 -o dist/openapi.yaml",
+    "build": "redocly build-docs mrmonitor@v1 -o dist/index.html",
+    "check": "npm run lint && npm run bundle && npm run build",
+    "docs": "npm run build && python3 -m http.server 8080 -d dist",
+    "mock": "npm run bundle && prism mock -h 127.0.0.1 -p 4010 dist/openapi.yaml"
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.78.0",
+    "@stoplight/prism-cli": "5.16.0"
+  }
+}

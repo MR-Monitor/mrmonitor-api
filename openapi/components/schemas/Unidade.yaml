@@ -1,0 +1,25 @@
+type: object
+description: Unidade do cliente.
+required:
+  - id
+  - account
+  - name
+properties:
+  id:
+    type: string
+    description: ID da unidade. É o `unity` dos equipamentos e o `{unidade_id}` das rotas.
+    example: Xy7Qk2LmN9pR4sT6uV8w
+  account:
+    type: string
+    description: ID da conta do cliente no MR Monitor.
+    example: Ab3Cd5Ef7Gh9Ij1Kl2Mn
+  name:
+    type: string
+    example: Unidade Centro
+    description: Nome da unidade.
+  address:
+    type:
+      - string
+      - 'null'
+    example: Av. Exemplo, 100, Recife - PE
+    description: Endereço. `null` quando não foi cadastrado.

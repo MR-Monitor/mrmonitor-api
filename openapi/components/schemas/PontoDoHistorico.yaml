@@ -1,0 +1,42 @@
+type: object
+description: |
+  Um intervalo do histórico de um equipamento. Grupo sem leitura no
+  intervalo vem `null`.
+required:
+  - DeviceID
+  - date_time
+  - mr
+  - secondary
+  - tempHumSensor1
+  - tempHumSensor2
+  - batteryVolts
+properties:
+  DeviceID:
+    type: string
+    example: a1b2c3d4e5f60718293a4b5c6d7e8f90
+    description: Equipamento.
+  date_time:
+    type: string
+    format: date-time
+    description: Início do intervalo, em UTC.
+    example: '2026-12-01T14:30:00Z'
+  mr:
+    oneOf:
+      - $ref: ./PontoMr.yaml
+      - type: 'null'
+  secondary:
+    oneOf:
+      - $ref: ./PontoSecondary.yaml
+      - type: 'null'
+  tempHumSensor1:
+    oneOf:
+      - $ref: ./PontoTempHumSensor.yaml
+      - type: 'null'
+  tempHumSensor2:
+    oneOf:
+      - $ref: ./PontoTempHumSensor.yaml
+      - type: 'null'
+  batteryVolts:
+    oneOf:
+      - $ref: ./PontoBatteryVolts.yaml
+      - type: 'null'

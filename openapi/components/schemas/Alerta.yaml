@@ -1,0 +1,163 @@
+type: object
+description: >-
+  Alerta do MR Monitor. Fica ativo enquanto `endTimestamp` é `null` e mantém o
+  mesmo `id` do início ao fim, mesmo quando o `type` muda. Campos que o alerta
+  não tem não aparecem (por exemplo, `reference` só existe nas variações).
+required:
+  - id
+  - DeviceID
+  - type
+  - startTimestamp
+  - endTimestamp
+  - aknowledged
+properties:
+  id:
+    type: string
+    description: >-
+      ID do alerta. É único dentro do equipamento: use `DeviceID` + `id` como
+      chave.
+    example: Qw3Er5Ty7Ui9Op1As2Df
+  DeviceID:
+    type: string
+    description: Equipamento do alerta.
+    example: a1b2c3d4e5f60718293a4b5c6d7e8f90
+  type:
+    type: string
+    enum:
+      - pre_alarm
+      - alarm
+      - critical_alarm
+      - pre_variation
+      - variation
+      - disconnection
+      - serialDisconnection
+    description: >
+      - `pre_alarm`: o campo entrou na faixa de pré-alarme da regra, perto do
+      limite. Se continuar nela por 15 min (`MagpsiA`) ou 30 min (temperatura e
+      umidade das salas), ou se passar do limite, vira `alarm` com o mesmo `id`.
+      Se o valor normalizar antes, encerra como `pre_alarm`.
+
+      - `alarm`: um campo passou do limite da regra (`incidentName`).
+
+      - `critical_alarm`: o campo passou do limite crítico da regra. Um alerta
+      ativo pode trocar entre `alarm` e `critical_alarm` sem mudar de `id`.
+
+      - `pre_variation`: variação do shield em observação (`ShieldSensor1_v3` e
+      `ShieldSensor2_v3`). Se durar 3 dias, vira `variation` e encerra; se o
+      valor voltar antes, encerra como `pre_variation`.
+
+      - `variation`: mudança brusca em relação a `reference`. Já vem encerrado:
+      é um aviso pontual (`HeLevel1_v03`) ou uma `pre_variation` confirmada.
+
+      - `disconnection`: o MR Monitor ficou mais de 5 min sem receber dados do
+      gateway. Sem `param`, `incidentName` e `value`; traz `lastTimestamp`.
+      Enquanto está ativo, nenhuma regra do equipamento é avaliada: os outros
+      alertas ativos ficam como estavam até os dados voltarem.
+
+      - `serialDisconnection`: o gateway está no ar, mas sem dados da Msup. Sem
+      `param`, `incidentName` e `value`; traz `connection`. Ao abrir, encerra
+      os outros alertas ativos do equipamento com `endCause:
+      serialDisconnection`. Enquanto está ativo, as regras dos campos da Msup
+      (grupo `mr`) não são avaliadas; as do secundário e das salas continuam.
+    example: critical_alarm
+  param:
+    type: string
+    description: >-
+      Campo que disparou o alerta. Os campos do grupo `mr` aparecem com o
+      próprio nome (ex.: `HeLevel1`, `MagpsiA`). Os dos outros grupos têm nome
+      próprio nos alertas: `ExtTemp1`/`ExtHum1` = `tempHumSensor1.Temp`/`Hum`;
+      `ExtTemp2`/`ExtHum2` = `tempHumSensor2.Temp`/`Hum`;
+      `SecondaryTemp`/`SecondaryPress` = `secondary.Temp`/`Press`;
+      `RealBatteryVolts` = `batteryVolts.RealBatteryVolts`.
+    example: HeLevel1
+  incidentName:
+    type: string
+    description: >-
+      Regra que abriu o alerta (ex.: `HeLevel1_lte60`, `ShieldSensor1_v3`). A
+      tabela das regras, com limites e orientação, está na seção **Alertas**.
+      Use como identificador: o número no nome é só referência, e o limite do
+      equipamento pode ser outro.
+    example: HeLevel1_lte60
+  value:
+    type:
+      - number
+      - string
+    description: >-
+      Último valor lido do campo enquanto o alerta estava ativo: é atualizado a
+      cada leitura e, no alerta encerrado, fica o último valor fora do limite.
+      Nas variações, é o valor que abriu ou confirmou a variação. Pode vir como número
+      ou texto: `"OFF"` no compressor, e alguns números antigos foram gravados
+      como texto (`"46"`).
+    example: 38.9
+  reference:
+    type: number
+    description: >-
+      Só em `pre_variation` e `variation`. Valor de referência de onde a
+      variação foi medida.
+    example: 44.1
+  startTimestamp:
+    type: string
+    format: date-time
+    example: '2026-12-01T14:32:04Z'
+    description: >-
+      Início do alerta. Num `pre_alarm` que virou `alarm`, é o início do
+      pré-alarme.
+  endTimestamp:
+    type:
+      - string
+      - 'null'
+    format: date-time
+    description: >-
+      Fim do alerta. `null` enquanto está ativo. Em `variation`, é quando a
+      variação foi confirmada.
+    example: null
+  lastTimestamp:
+    type: string
+    format: date-time
+    description: Só em `disconnection`. Chegada da última leitura antes da desconexão.
+    example: '2026-12-01T14:20:35.139Z'
+  normalizationTimestamp:
+    type:
+      - string
+      - 'null'
+    format: date-time
+    description: >-
+      Só nas regras que esperam 3 min de valor normal antes de encerrar
+      (`ShieldSensor1_gt50`, `ShieldSensor2_gt50`, `SecondaryPress_lt45` e
+      `SecondaryPress_gt6`): primeira leitura normal dessa espera.
+    example: '2026-11-30T15:21:40Z'
+  endCause:
+    type: string
+    enum:
+      - serialDisconnection
+    description: >
+      Por que o alerta encerrou. Não aparece quando o alerta encerrou porque o
+      valor voltou ao normal.
+
+
+      **`serialDisconnection`: atenção, o problema pode continuar.** A
+      comunicação entre o gateway e a Msup caiu, o MR Monitor parou de ler os
+      valores e encerrou o alerta sem o valor voltar ao normal. No mesmo
+      instante abre um alerta `serialDisconnection` no equipamento. Quando a
+      comunicação voltar, se o valor ainda estiver fora do limite, abre um
+      alerta novo, com outro `id`.
+
+
+      No próprio alerta `serialDisconnection`, o `endCause` também vem com esse
+      valor, quando a comunicação volta.
+    example: serialDisconnection
+  connection:
+    type: string
+    description: Só em `serialDisconnection`. Conexão que caiu.
+    example: msup
+  aknowledged:
+    type: boolean
+    description: >-
+      Ciência marcada no painel do MR Monitor (grafia de produção, sem o "c").
+      Não encerra o alerta.
+    example: false
+  aknowledgeTimestamp:
+    type: string
+    format: date-time
+    description: Quando a ciência foi marcada.
+    example: '2026-12-01T14:40:12.376Z'

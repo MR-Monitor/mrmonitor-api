@@ -1,0 +1,18 @@
+type: object
+description: >-
+  Mínimo, média e máximo do campo no intervalo. Campo sem nenhum valor no
+  intervalo vem `null` no lugar do objeto.
+required:
+  - MIN
+  - AVG
+  - MAX
+properties:
+  MIN:
+    type: number
+    example: 68.3
+  AVG:
+    type: number
+    example: 68.36
+  MAX:
+    type: number
+    example: 68.4

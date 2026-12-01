@@ -1,0 +1,7 @@
+name: X-MRMonitor-Evento-Id
+in: header
+required: true
+description: ID único do evento. Igual em todas as tentativas do mesmo evento.
+schema:
+  type: string
+  format: uuid

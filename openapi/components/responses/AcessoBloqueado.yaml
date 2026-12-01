@@ -1,0 +1,9 @@
+description: Conta bloqueada no MR Monitor.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Erro.yaml
+    example:
+      erro:
+        codigo: acesso_bloqueado
+        mensagem: Acesso bloqueado. Fale com a equipe MR Monitor.

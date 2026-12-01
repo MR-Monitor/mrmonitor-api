@@ -1,0 +1,32 @@
+type: object
+required:
+  - id
+  - tipo_evento
+  - ocorrido_em
+  - unidade_id
+  - alerta
+properties:
+  id:
+    type: string
+    format: uuid
+    description: ID do evento. Igual ao cabeçalho `X-MRMonitor-Evento-Id`.
+  tipo_evento:
+    type: string
+    enum:
+      - alerta.aberto
+      - alerta.atualizado
+      - alerta.encerrado
+    description: '`alerta.aberto`, `alerta.atualizado` ou `alerta.encerrado`.'
+  ocorrido_em:
+    type: string
+    format: date-time
+    description: >-
+      Quando o evento aconteceu no MR Monitor (não quando foi entregue): quando o
+      alerta apareceu, mudou de `type` ou encerrou.
+  unidade_id:
+    type: string
+    description: Unidade do equipamento do alerta (o `id` de `GET /unidades`).
+    example: Xy7Qk2LmN9pR4sT6uV8w
+  alerta:
+    description: O alerta como ficou depois do evento, no formato de `GET /alertas/...`.
+    $ref: ./Alerta.yaml

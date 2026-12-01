@@ -1,0 +1,12 @@
+type: object
+required:
+  - data_points
+properties:
+  data_points:
+    type: integer
+    example: 30
+    description: Leituras do grupo no intervalo (leituras repetidas contam uma vez).
+  Temp:
+    $ref: ./AgregadoOuNulo.yaml
+  Hum:
+    $ref: ./AgregadoOuNulo.yaml

@@ -1,0 +1,11 @@
+type: object
+required:
+  - dados
+  - paginacao
+properties:
+  dados:
+    type: array
+    items:
+      $ref: ./Equipamento.yaml
+  paginacao:
+    $ref: ./Paginacao.yaml

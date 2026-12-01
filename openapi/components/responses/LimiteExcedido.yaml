@@ -1,0 +1,14 @@
+description: Mais de 60 requisições por minuto na mesma chave.
+headers:
+  Retry-After:
+    description: Segundos a esperar antes de tentar de novo.
+    schema:
+      type: integer
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Erro.yaml
+    example:
+      erro:
+        codigo: limite_excedido
+        mensagem: Limite de 60 requisições por minuto excedido.

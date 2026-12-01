@@ -1,0 +1,9 @@
+description: Unidade ou equipamento inexistente ou de outra conta.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Erro.yaml
+    example:
+      erro:
+        codigo: nao_encontrado
+        mensagem: Unidade não encontrada.

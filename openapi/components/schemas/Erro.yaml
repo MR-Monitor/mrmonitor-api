@@ -1,0 +1,25 @@
+type: object
+required:
+  - erro
+properties:
+  erro:
+    type: object
+    required:
+      - codigo
+      - mensagem
+    properties:
+      codigo:
+        type: string
+        enum:
+          - parametro_invalido
+          - periodo_muito_longo
+          - cursor_invalido
+          - nao_autenticado
+          - acesso_bloqueado
+          - nao_encontrado
+          - limite_excedido
+          - erro_interno
+          - indisponivel
+      mensagem:
+        type: string
+        description: Texto em português, para leitura humana.

@@ -1,0 +1,8 @@
+type: object
+required:
+  - dados
+properties:
+  dados:
+    type: array
+    items:
+      $ref: ./Alerta.yaml

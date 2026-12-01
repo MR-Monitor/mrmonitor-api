@@ -1,0 +1,46 @@
+type: object
+description: >-
+  Últimas leituras de um equipamento, uma por grupo. Grupo `null`: o equipamento
+  não tem aquele sensor ou nunca enviou aquele grupo.
+required:
+  - DeviceID
+  - unity
+  - mr
+  - secondary
+  - tempHumSensor1
+  - tempHumSensor2
+  - batteryVolts
+  - serial
+properties:
+  DeviceID:
+    type: string
+    example: a1b2c3d4e5f60718293a4b5c6d7e8f90
+    description: Equipamento.
+  unity:
+    type: string
+    example: Xy7Qk2LmN9pR4sT6uV8w
+    description: Unidade do equipamento.
+  mr:
+    oneOf:
+      - $ref: ./LeituraMr.yaml
+      - type: 'null'
+  secondary:
+    oneOf:
+      - $ref: ./LeituraSecondary.yaml
+      - type: 'null'
+  tempHumSensor1:
+    oneOf:
+      - $ref: ./LeituraTempHumSensor.yaml
+      - type: 'null'
+  tempHumSensor2:
+    oneOf:
+      - $ref: ./LeituraTempHumSensor.yaml
+      - type: 'null'
+  batteryVolts:
+    oneOf:
+      - $ref: ./LeituraBatteryVolts.yaml
+      - type: 'null'
+  serial:
+    oneOf:
+      - $ref: ./LeituraSerial.yaml
+      - type: 'null'

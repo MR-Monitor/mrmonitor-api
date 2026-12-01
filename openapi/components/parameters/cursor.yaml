@@ -1,0 +1,8 @@
+name: cursor
+in: query
+required: false
+description: |
+  Valor de `paginacao.proximo_cursor` da página anterior. Não envie na
+  primeira página.
+schema:
+  type: string

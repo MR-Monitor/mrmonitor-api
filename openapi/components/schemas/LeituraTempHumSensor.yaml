@@ -1,0 +1,29 @@
+description: >-
+  Sensor de temperatura e umidade: `Index` 1 é a sala de exames, 2 é a sala
+  técnica. Média das medidas de 2 min, sem pontos fora da curva, com uma casa
+  decimal.
+allOf:
+  - $ref: ./Horarios.yaml
+  - type: object
+    properties:
+      Index:
+        type: integer
+        enum:
+          - 1
+          - 2
+        example: 1
+        description: >-
+          1 = sala de exames (`tempHumSensor1`); 2 = sala técnica
+          (`tempHumSensor2`).
+      Temp:
+        type:
+          - number
+          - 'null'
+        description: Temperatura (°C).
+        example: 21.2
+      Hum:
+        type:
+          - number
+          - 'null'
+        description: Umidade relativa (%).
+        example: 56.7

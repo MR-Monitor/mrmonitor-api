@@ -1,0 +1,81 @@
+summary: Alertas de uma semana
+value:
+  periodo:
+    data_inicio: '2026-11-24T03:00:00Z'
+    data_fim: '2026-12-01T03:00:00Z'
+  dados:
+    - id: Vb7Nm8Qw9Er0Ty1Ui2Op
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: variation
+      param: ShieldSensor1
+      incidentName: ShieldSensor1_v3
+      value: 46.1
+      reference: 43.9
+      startTimestamp: '2026-11-27T09:00:12Z'
+      endTimestamp: '2026-11-30T09:00:20Z'
+      aknowledged: false
+    - id: Pv2Sh3Ie4Ld5Ob6Se7Rv
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: pre_variation
+      param: ShieldSensor2
+      incidentName: ShieldSensor2_v3
+      value: 47.8
+      reference: 45.2
+      startTimestamp: '2026-11-28T10:15:30Z'
+      endTimestamp: '2026-11-28T18:42:11Z'
+      aknowledged: false
+    - id: Pa3Te4Mp5Sa6La7Ex8Am
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: pre_alarm
+      param: ExtTemp1
+      incidentName: ExtTemp1_gte22
+      value: 22.6
+      startTimestamp: '2026-11-29T14:10:02Z'
+      endTimestamp: '2026-11-29T14:31:40Z'
+      aknowledged: false
+    - id: As3Df4Gh5Jk6Lz7Xc8Vb
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: alarm
+      param: MagpsiA
+      incidentName: MagpsiA_lt1529
+      value: 15.27
+      startTimestamp: '2026-11-30T13:02:10Z'
+      endTimestamp: '2026-11-30T13:40:05Z'
+      endCause: serialDisconnection
+      aknowledged: false
+    - id: Gh6Jk7Lm8Nb9Vc0Xz1As
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: serialDisconnection
+      connection: msup
+      startTimestamp: '2026-11-30T13:40:05Z'
+      endTimestamp: '2026-11-30T13:58:41Z'
+      endCause: serialDisconnection
+      aknowledged: false
+    - id: Rt5Yu6Io7Pa8Sd9Fg0Hj
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: alarm
+      param: ShieldSensor1
+      incidentName: ShieldSensor1_gt50
+      value: 50.6
+      startTimestamp: '2026-11-30T15:00:02Z'
+      endTimestamp: '2026-11-30T15:24:43Z'
+      normalizationTimestamp: '2026-11-30T15:21:40Z'
+      aknowledged: true
+      aknowledgeTimestamp: '2026-11-30T15:05:51.204Z'
+    - id: Kl2Mn3Bv4Cx5Za6Sd7Fg
+      DeviceID: f0e1d2c3b4a5968778695a4b3c2d1e0f
+      type: disconnection
+      startTimestamp: '2026-11-30T22:05:00.412Z'
+      lastTimestamp: '2026-11-30T21:59:47.139Z'
+      endTimestamp: '2026-11-30T23:40:00.388Z'
+      aknowledged: false
+  paginacao:
+    limite: 100
+    proximo_cursor: null
+description: >-
+  A `variation` do shield 1 ficou 3 dias em observação antes de ser confirmada;
+  a `pre_variation` do shield 2 voltou no mesmo dia. O pré-alarme da sala de
+  exames normalizou antes de virar alarme. O alarme de `MagpsiA` encerrou sem
+  normalizar (`endCause: serialDisconnection`), no instante em que a
+  comunicação com a Msup caiu. O alarme do shield esperou 3 min de valor normal
+  (`normalizationTimestamp`) antes de encerrar.

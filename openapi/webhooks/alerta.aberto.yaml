@@ -1,0 +1,43 @@
+post:
+  tags:
+    - Eventos do webhook
+  operationId: webhookAlertaAberto
+  summary: Alerta aberto
+  description: >-
+    Enviado quando um alerta aparece em `GET /alertas/...`, de qualquer `type`.
+    Uma `variation` pontual já nasce encerrada: gera `alerta.aberto` e
+    `alerta.encerrado` juntos.
+  security: []
+  parameters:
+    - $ref: ../components/parameters/X-MRMonitor-Evento-Id.yaml
+    - $ref: ../components/parameters/X-MRMonitor-Timestamp.yaml
+    - $ref: ../components/parameters/X-MRMonitor-Assinatura.yaml
+    - $ref: ../components/parameters/X-MRMonitor-Tentativa.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/EventoDeAlerta.yaml
+        example:
+          id: 6f1c9a52-2b8e-4f0e-9a51-3c7d1e2b9f10
+          tipo_evento: alerta.aberto
+          ocorrido_em: '2026-12-01T14:32:05Z'
+          unidade_id: Xy7Qk2LmN9pR4sT6uV8w
+          alerta:
+            id: Qw3Er5Ty7Ui9Op1As2Df
+            DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+            type: alarm
+            param: HeLevel1
+            incidentName: HeLevel1_lte60
+            value: 59.8
+            startTimestamp: '2026-12-01T14:32:04Z'
+            endTimestamp: null
+            aknowledged: false
+  responses:
+    '200':
+      description: |
+        Entregue. Qualquer 2xx em até 10 segundos conta como entregue; o
+        corpo da resposta é ignorado.
+    default:
+      description: Qualquer outra resposta, ou falta de resposta, gera nova tentativa.

@@ -1,0 +1,252 @@
+description: >-
+  Última leitura da supervisão do magneto (Msup). Cada leitura traz o que a Msup
+  informou em 10 s. Os campos variam com o modelo da Msup: campo que o modelo
+  não tem não aparece; campo que não veio naquela leitura, ou que está em teste
+  de manutenção, vem `null`.
+allOf:
+  - $ref: ./Horarios.yaml
+  - type: object
+    properties:
+      HeLevel1:
+        type:
+          - number
+          - 'null'
+        description: >-
+          Nível de hélio (%). Em Msup que informa litros, é a porcentagem da
+          capacidade do tanque.
+        example: 68.4
+      HeStatus:
+        type:
+          - string
+          - 'null'
+        description: 'Status do hélio (ex.: `OK`, `HE WARN`).'
+        example: OK
+      He0:
+        type:
+          - integer
+          - 'null'
+        description: Calibração do sensor de hélio (0%).
+        example: 794
+      He100:
+        type:
+          - integer
+          - 'null'
+        description: Calibração do sensor de hélio (100%).
+        example: 4
+      HeAlarmStart:
+        type:
+          - integer
+          - 'null'
+        description: Início do alarme de hélio na Msup (%).
+        example: 40
+      HeAlarmEnd:
+        type:
+          - integer
+          - 'null'
+        description: Fim do alarme de hélio na Msup (%).
+        example: 50
+      HeWarningStart:
+        type:
+          - integer
+          - 'null'
+        description: Início do aviso de hélio na Msup (%).
+        example: 50
+      HeWarningEnd:
+        type:
+          - integer
+          - 'null'
+        description: Fim do aviso de hélio na Msup (%).
+        example: 52
+      HeEIS:
+        type:
+          - string
+          - 'null'
+        example: 'OFF'
+        description: Status `EIS` do hélio, como a Msup envia.
+      HeSelfTest:
+        type:
+          - string
+          - 'null'
+        description: Autoteste do sensor de hélio (`PASS` ou `FAIL`).
+        example: PASS
+      MagpsiA:
+        type:
+          - number
+          - 'null'
+        description: Pressão do magneto (psiA).
+        example: 15.31
+      MagpsiAStatus:
+        type:
+          - string
+          - 'null'
+        example: OK
+      ColdHeadSensor1Temperature:
+        type:
+          - number
+          - 'null'
+        description: Temperatura do cold head (K).
+        example: 37.6
+      ColdHeadSensorStatus:
+        type:
+          - string
+          - 'null'
+        example: OK
+        description: Não existe em alguns modelos de Msup.
+      ShieldSensor1:
+        type:
+          - number
+          - 'null'
+        description: Temperatura do shield, sensor 1 (K).
+        example: 43.7
+      ShieldSensor2:
+        type:
+          - number
+          - 'null'
+        description: Temperatura do shield, sensor 2 (K).
+        example: 41.6
+      ShieldStatus:
+        type:
+          - string
+          - 'null'
+        example: OK
+      TurretSensor1:
+        type:
+          - number
+          - 'null'
+        example: 232
+      TurretSensor2:
+        type:
+          - number
+          - 'null'
+        example: 232
+      TurretStatus:
+        type:
+          - string
+          - 'null'
+        example: OK
+      CCRSensor1:
+        type:
+          - number
+          - 'null'
+        example: 2708
+      CCRSensor2:
+        type:
+          - number
+          - 'null'
+        example: 3571
+      CCRSensor3:
+        type:
+          - number
+          - 'null'
+        example: 3571
+      CCRSensor4:
+        type:
+          - number
+          - 'null'
+        example: 4.3
+      SwtHtrRes1:
+        type:
+          - number
+          - 'null'
+        example: 127.4
+      QuhHtrRes1:
+        type:
+          - number
+          - 'null'
+        example: 21.5
+      QuhHtrRes2:
+        type:
+          - number
+          - 'null'
+        example: 21.8
+      AveragePower:
+        type:
+          - number
+          - 'null'
+        description: Potência média do heater (W).
+        example: 0.041
+      AveragePowerStatus:
+        type:
+          - string
+          - 'null'
+        example: OK
+      AveragePowerEPMStatus:
+        type:
+          - string
+          - 'null'
+        description: Só em alguns modelos (`ON` ou `OFF`).
+        example: 'ON'
+      BatteryVolts:
+        type:
+          - number
+          - 'null'
+        description: Tensão da bateria informada pela Msup no momento da leitura (V).
+        example: 27.8
+      BatteryStatus:
+        type:
+          - string
+          - 'null'
+        description: >-
+          Ex.: `OK`, `ALARM`, `LOAD ALARM`, `BATTERY TEST ON` (durante o teste
+          de bateria).
+        example: OK
+      BatterySH:
+        type:
+          - string
+          - 'null'
+        example: 'OFF'
+      BatteryPressHTR:
+        type:
+          - number
+          - 'null'
+        description: Heater de pressão (%).
+        example: 20
+      BatteryPressHTRStatus:
+        type:
+          - string
+          - 'null'
+        example: 'OFF'
+      BatteryPressCompressor:
+        type:
+          - string
+          - 'null'
+        description: Compressor ligado (`ON`) ou desligado (`OFF`).
+        example: 'ON'
+      ERDUButtons:
+        type:
+          - number
+          - 'null'
+        description: >-
+          Não existe em alguns modelos de Msup; neles, o status vem só em
+          `ERDUButtonsStatus`.
+        example: 1.22
+      ERDUButtonsStatus:
+        type:
+          - string
+          - 'null'
+        description: 'Ex.: `OK`, `FAULT`, `TOO FEW BUTTONS`.'
+        example: OK
+      FieldCurrent:
+        type:
+          - number
+          - 'null'
+        description: Corrente de campo do magneto (A).
+        example: 686.08
+      Date:
+        type:
+          - string
+          - 'null'
+        description: >-
+          Relógio da Msup, no horário local e no formato que ela envia
+          (`HH:MM:SS DD-Mmm-AA`).
+        example: 14:24:10 01-Dec-26
+      SupervisoryTime:
+        type:
+          - string
+          - 'null'
+        example: '02:00:00'
+      IbuttonSerial:
+        type:
+          - string
+          - 'null'
+        example: 0A000000ABCDEF23

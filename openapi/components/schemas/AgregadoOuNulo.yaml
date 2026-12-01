@@ -1,0 +1,3 @@
+oneOf:
+  - $ref: ./Agregado.yaml
+  - type: 'null'

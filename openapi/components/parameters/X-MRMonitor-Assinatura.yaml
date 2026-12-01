@@ -1,0 +1,12 @@
+name: X-MRMonitor-Assinatura
+in: header
+required: true
+description: |
+  `ed25519=` seguido da assinatura Ed25519, em base64, de
+  `<X-MRMonitor-Timestamp>.<corpo bruto>`, feita com a chave privada do MR
+  Monitor. Confira com a chave pública do MR Monitor. Na troca da chave do MR
+  Monitor, chegam duas assinaturas separadas por espaço; aceite a entrega se
+  uma delas conferir.
+schema:
+  type: string
+example: ed25519=12j43mLS8/3gF/3e4wPwCiIwq7o5lCOX7KstMx+reQbHhKsyM8QvA6vhzDuwQUC7Xa6bLCyosjw3k59kr0C1Kg==

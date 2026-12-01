@@ -1,0 +1,90 @@
+type: object
+description: >-
+  Campos do grupo `mr` no intervalo. Os numéricos trazem `MIN`, `AVG` e `MAX`;
+  os de status trazem quantas leituras tiveram cada valor. Campo sem nenhuma
+  leitura no intervalo vem `null`.
+required:
+  - data_points
+properties:
+  data_points:
+    type: integer
+    description: Leituras do grupo no intervalo (leituras repetidas contam uma vez).
+    example: 360
+  HeLevel1:
+    $ref: ./AgregadoOuNulo.yaml
+  He0:
+    $ref: ./AgregadoOuNulo.yaml
+  He100:
+    $ref: ./AgregadoOuNulo.yaml
+  HeAlarmStart:
+    $ref: ./AgregadoOuNulo.yaml
+  HeAlarmEnd:
+    $ref: ./AgregadoOuNulo.yaml
+  HeWarningStart:
+    $ref: ./AgregadoOuNulo.yaml
+  HeWarningEnd:
+    $ref: ./AgregadoOuNulo.yaml
+  MagpsiA:
+    $ref: ./AgregadoOuNulo.yaml
+  ColdHeadSensor1Temperature:
+    $ref: ./AgregadoOuNulo.yaml
+  ShieldSensor1:
+    $ref: ./AgregadoOuNulo.yaml
+  ShieldSensor2:
+    $ref: ./AgregadoOuNulo.yaml
+  TurretSensor1:
+    $ref: ./AgregadoOuNulo.yaml
+  TurretSensor2:
+    $ref: ./AgregadoOuNulo.yaml
+  CCRSensor1:
+    $ref: ./AgregadoOuNulo.yaml
+  CCRSensor2:
+    $ref: ./AgregadoOuNulo.yaml
+  CCRSensor3:
+    $ref: ./AgregadoOuNulo.yaml
+  CCRSensor4:
+    $ref: ./AgregadoOuNulo.yaml
+  SwtHtrRes1:
+    $ref: ./AgregadoOuNulo.yaml
+  QuhHtrRes1:
+    $ref: ./AgregadoOuNulo.yaml
+  QuhHtrRes2:
+    $ref: ./AgregadoOuNulo.yaml
+  AveragePower:
+    $ref: ./AgregadoOuNulo.yaml
+  BatteryVolts:
+    $ref: ./AgregadoOuNulo.yaml
+  BatteryPressHTR:
+    $ref: ./AgregadoOuNulo.yaml
+  ERDUButtons:
+    $ref: ./AgregadoOuNulo.yaml
+  FieldCurrent:
+    $ref: ./AgregadoOuNulo.yaml
+  HeStatus:
+    $ref: ./ContagemOuNulo.yaml
+  HeEIS:
+    $ref: ./ContagemOuNulo.yaml
+  HeSelfTest:
+    $ref: ./ContagemOuNulo.yaml
+  MagpsiAStatus:
+    $ref: ./ContagemOuNulo.yaml
+  ColdHeadSensorStatus:
+    $ref: ./ContagemOuNulo.yaml
+  ShieldStatus:
+    $ref: ./ContagemOuNulo.yaml
+  TurretStatus:
+    $ref: ./ContagemOuNulo.yaml
+  AveragePowerStatus:
+    $ref: ./ContagemOuNulo.yaml
+  AveragePowerEPMStatus:
+    $ref: ./ContagemOuNulo.yaml
+  BatteryStatus:
+    $ref: ./ContagemOuNulo.yaml
+  BatterySH:
+    $ref: ./ContagemOuNulo.yaml
+  BatteryPressHTRStatus:
+    $ref: ./ContagemOuNulo.yaml
+  BatteryPressCompressor:
+    $ref: ./ContagemOuNulo.yaml
+  ERDUButtonsStatus:
+    $ref: ./ContagemOuNulo.yaml

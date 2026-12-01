@@ -1,0 +1,9 @@
+description: Chave ausente, inválida ou revogada.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Erro.yaml
+    example:
+      erro:
+        codigo: nao_autenticado
+        mensagem: Chave ausente, inválida ou revogada.

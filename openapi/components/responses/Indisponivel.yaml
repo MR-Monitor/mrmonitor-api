@@ -1,0 +1,9 @@
+description: Fonte de dados fora do ar.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Erro.yaml
+    example:
+      erro:
+        codigo: indisponivel
+        mensagem: Dados temporariamente indisponíveis. Tente de novo em instantes.

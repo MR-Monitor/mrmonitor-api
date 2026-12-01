@@ -1,0 +1,14 @@
+type: object
+required:
+  - periodo
+  - dados
+  - paginacao
+properties:
+  periodo:
+    $ref: ./Periodo.yaml
+  dados:
+    type: array
+    items:
+      $ref: ./PontoDoHistorico.yaml
+  paginacao:
+    $ref: ./Paginacao.yaml

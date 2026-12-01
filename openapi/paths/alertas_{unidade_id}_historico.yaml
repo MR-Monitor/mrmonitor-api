@@ -1,0 +1,40 @@
+get:
+  tags:
+    - Alertas
+  operationId: historicoDeAlertasDaUnidade
+  summary: Histórico de alertas da unidade
+  description: >-
+    Alertas que **começaram** no período (`startTimestamp`), ativos ou já
+    encerrados, de todos os equipamentos da unidade, do mais antigo para o mais
+    recente. Um alerta que começou antes de `data_inicio` não entra, mesmo que
+    tenha encerrado dentro do período; os ativos agora estão em `.../atual`.
+  parameters:
+    - $ref: ../components/parameters/unidade_id.yaml
+    - $ref: ../components/parameters/data_inicio.yaml
+    - $ref: ../components/parameters/data_fim.yaml
+    - $ref: ../components/parameters/limite.yaml
+    - $ref: ../components/parameters/cursor.yaml
+  responses:
+    '200':
+      description: Página de alertas.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/HistoricoDeAlertas.yaml
+          examples:
+            HistoricoDeAlertas:
+              $ref: ../components/examples/HistoricoDeAlertas.yaml
+    '400':
+      $ref: ../components/responses/RequisicaoInvalida.yaml
+    '401':
+      $ref: ../components/responses/NaoAutenticado.yaml
+    '403':
+      $ref: ../components/responses/AcessoBloqueado.yaml
+    '404':
+      $ref: ../components/responses/NaoEncontrado.yaml
+    '429':
+      $ref: ../components/responses/LimiteExcedido.yaml
+    '500':
+      $ref: ../components/responses/ErroInterno.yaml
+    '503':
+      $ref: ../components/responses/Indisponivel.yaml

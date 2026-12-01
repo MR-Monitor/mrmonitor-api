@@ -1,0 +1,6 @@
+type: object
+required:
+  - dados
+properties:
+  dados:
+    $ref: ./LeituraAtual.yaml

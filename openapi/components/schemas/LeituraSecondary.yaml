@@ -1,0 +1,19 @@
+description: >-
+  Secundário (água gelada). Média das medidas de 10 s, sem pontos fora da curva,
+  com uma casa decimal.
+allOf:
+  - $ref: ./Horarios.yaml
+  - type: object
+    properties:
+      Temp:
+        type:
+          - number
+          - 'null'
+        description: Temperatura (°C).
+        example: 21
+      Press:
+        type:
+          - number
+          - 'null'
+        description: Pressão (bar). `null` nos modelos de chiller que não informam pressão.
+        example: 5.7

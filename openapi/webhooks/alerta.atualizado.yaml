@@ -1,0 +1,46 @@
+post:
+  tags:
+    - Eventos do webhook
+  operationId: webhookAlertaAtualizado
+  summary: Alerta mudou de tipo
+  description: >-
+    Enviado quando o `type` de um alerta muda, com o mesmo `id`:
+    `pre_alarm` para `alarm` ou `critical_alarm`, `alarm` para
+    `critical_alarm` e de volta, `pre_variation` para `variation`. O `alerta`
+    vem com o `type` novo. Quando a mudança também encerra o alerta (a
+    `pre_variation` confirmada vira `variation` já encerrada), chegam
+    `alerta.atualizado` e depois `alerta.encerrado`.
+  security: []
+  parameters:
+    - $ref: ../components/parameters/X-MRMonitor-Evento-Id.yaml
+    - $ref: ../components/parameters/X-MRMonitor-Timestamp.yaml
+    - $ref: ../components/parameters/X-MRMonitor-Assinatura.yaml
+    - $ref: ../components/parameters/X-MRMonitor-Tentativa.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/EventoDeAlerta.yaml
+        example:
+          id: 3d8b2f61-7c4a-4e9b-b0d2-8a1f5e6c7d93
+          tipo_evento: alerta.atualizado
+          ocorrido_em: '2026-12-03T08:15:31Z'
+          unidade_id: Xy7Qk2LmN9pR4sT6uV8w
+          alerta:
+            id: Qw3Er5Ty7Ui9Op1As2Df
+            DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+            type: critical_alarm
+            param: HeLevel1
+            incidentName: HeLevel1_lte60
+            value: 39.9
+            startTimestamp: '2026-12-01T14:32:04Z'
+            endTimestamp: null
+            aknowledged: false
+  responses:
+    '200':
+      description: |
+        Entregue. Qualquer 2xx em até 10 segundos conta como entregue; o
+        corpo da resposta é ignorado.
+    default:
+      description: Qualquer outra resposta, ou falta de resposta, gera nova tentativa.

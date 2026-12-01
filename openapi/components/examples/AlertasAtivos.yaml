@@ -1,0 +1,42 @@
+summary: Quatro alertas ativos
+value:
+  dados:
+    - id: Hu4Mi5Da6De7Sa8La9Um1
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: pre_alarm
+      param: ExtHum1
+      incidentName: ExtHum1_gte60
+      value: 61.4
+      startTimestamp: '2026-12-01T17:25:10Z'
+      endTimestamp: null
+      aknowledged: false
+    - id: Pl1Ok2Ij3Uh4Yg5Tf6Rd
+      DeviceID: f0e1d2c3b4a5968778695a4b3c2d1e0f
+      type: serialDisconnection
+      connection: msup
+      startTimestamp: '2026-12-01T17:19:33Z'
+      endTimestamp: null
+      aknowledged: false
+    - id: Zx8Cv6Bn4Mm2Kk0Jj9Hh
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: alarm
+      param: ExtTemp2
+      incidentName: ExtTemp2_gte22
+      value: 24.6
+      startTimestamp: '2026-12-01T16:10:00Z'
+      endTimestamp: null
+      aknowledged: false
+    - id: Qw3Er5Ty7Ui9Op1As2Df
+      DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      type: critical_alarm
+      param: HeLevel1
+      incidentName: HeLevel1_lte60
+      value: 38.9
+      startTimestamp: '2026-12-01T14:32:04Z'
+      endTimestamp: null
+      aknowledged: true
+      aknowledgeTimestamp: '2026-12-01T14:40:12.376Z'
+description: >-
+  Uma umidade de sala de exames em pré-alarme, um hélio crítico com ciência
+  marcada, uma temperatura de sala técnica alta e um equipamento sem dados da
+  Msup.

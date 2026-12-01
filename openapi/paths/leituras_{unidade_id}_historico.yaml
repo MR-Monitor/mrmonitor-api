@@ -1,0 +1,40 @@
+get:
+  tags:
+    - Leituras
+  operationId: historicoDeLeiturasDaUnidade
+  summary: Histórico de leituras da unidade
+  description: >-
+    Leituras agrupadas de todos os equipamentos da unidade, ordenadas por
+    `date_time` e depois por `DeviceID`. Cada ponto é um equipamento num
+    intervalo.
+  parameters:
+    - $ref: ../components/parameters/unidade_id.yaml
+    - $ref: ../components/parameters/data_inicio.yaml
+    - $ref: ../components/parameters/data_fim.yaml
+    - $ref: ../components/parameters/agrupar_em.yaml
+    - $ref: ../components/parameters/limite.yaml
+    - $ref: ../components/parameters/cursor.yaml
+  responses:
+    '200':
+      description: Página de pontos do histórico.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/HistoricoDeLeituras.yaml
+          examples:
+            HistoricoDeLeiturasDaUnidade:
+              $ref: ../components/examples/HistoricoDeLeiturasDaUnidade.yaml
+    '400':
+      $ref: ../components/responses/RequisicaoInvalida.yaml
+    '401':
+      $ref: ../components/responses/NaoAutenticado.yaml
+    '403':
+      $ref: ../components/responses/AcessoBloqueado.yaml
+    '404':
+      $ref: ../components/responses/NaoEncontrado.yaml
+    '429':
+      $ref: ../components/responses/LimiteExcedido.yaml
+    '500':
+      $ref: ../components/responses/ErroInterno.yaml
+    '503':
+      $ref: ../components/responses/Indisponivel.yaml

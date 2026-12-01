@@ -1,0 +1,32 @@
+# Configuração do Redocly CLI para o contrato da API externa do MR Monitor.
+apis:
+  mrmonitor@v1:
+    root: openapi/openapi.yaml
+
+# Regras rígidas: qualquer aviso conta como erro no `npm run lint`.
+extends:
+  - recommended-strict
+
+rules:
+  # API privada, entregue a clientes por contrato: sem licença pública.
+  info-license: off
+  # Protótipo: o endereço da API ainda não foi definido, então não há 'servers'.
+  no-empty-servers: off
+  # Exemplos precisam bater com os schemas, sem campo a mais.
+  no-invalid-media-type-examples:
+    severity: error
+    allowAdditionalProperties: false
+  no-invalid-schema-examples:
+    severity: error
+    allowAdditionalProperties: false
+  no-invalid-parameter-examples: error
+  # Nada sobrando, nada sem descrição.
+  no-unused-components: error
+  operation-summary: error
+  operation-description: error
+  tag-description: error
+  component-name-unique: error
+  no-required-schema-properties-undefined: error
+  no-schema-type-mismatch: error
+  no-enum-type-mismatch: error
+  no-example-value-and-externalValue: error

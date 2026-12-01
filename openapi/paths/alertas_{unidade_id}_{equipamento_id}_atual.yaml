@@ -1,0 +1,35 @@
+get:
+  tags:
+    - Alertas
+  operationId: alertasAtivosDoEquipamento
+  summary: Alertas ativos do equipamento
+  description: >-
+    Alertas ativos (`endTimestamp` nulo) de um equipamento, do mais recente para
+    o mais antigo.
+  parameters:
+    - $ref: ../components/parameters/unidade_id.yaml
+    - $ref: ../components/parameters/equipamento_id.yaml
+  responses:
+    '200':
+      description: Alertas ativos. Lista vazia quando não há nenhum.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/ListaDeAlertasAtivos.yaml
+          examples:
+            AlertasAtivosDoEquipamento:
+              $ref: ../components/examples/AlertasAtivosDoEquipamento.yaml
+            AlertasAtivosVazio:
+              $ref: ../components/examples/AlertasAtivosVazio.yaml
+    '401':
+      $ref: ../components/responses/NaoAutenticado.yaml
+    '403':
+      $ref: ../components/responses/AcessoBloqueado.yaml
+    '404':
+      $ref: ../components/responses/NaoEncontrado.yaml
+    '429':
+      $ref: ../components/responses/LimiteExcedido.yaml
+    '500':
+      $ref: ../components/responses/ErroInterno.yaml
+    '503':
+      $ref: ../components/responses/Indisponivel.yaml

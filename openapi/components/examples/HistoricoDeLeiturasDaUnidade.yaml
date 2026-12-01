@@ -1,0 +1,293 @@
+summary: Agrupado em 1 hora, 2 pontos por página
+value:
+  periodo:
+    data_inicio: '2026-12-01T03:00:00Z'
+    data_fim: '2026-12-02T03:00:00Z'
+    agrupar_em: 1h
+  dados:
+    - DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      date_time: '2026-12-01T14:00:00Z'
+      mr:
+        data_points: 360
+        HeLevel1:
+          MIN: 68.35
+          AVG: 68.4
+          MAX: 68.45
+        He0:
+          MIN: 794
+          AVG: 794
+          MAX: 794
+        He100:
+          MIN: 4
+          AVG: 4
+          MAX: 4
+        HeAlarmStart:
+          MIN: 40
+          AVG: 40
+          MAX: 40
+        HeAlarmEnd:
+          MIN: 50
+          AVG: 50
+          MAX: 50
+        HeWarningStart:
+          MIN: 50
+          AVG: 50
+          MAX: 50
+        HeWarningEnd:
+          MIN: 52
+          AVG: 52
+          MAX: 52
+        MagpsiA:
+          MIN: 15.3
+          AVG: 15.31
+          MAX: 15.32
+        ColdHeadSensor1Temperature:
+          MIN: 37.4
+          AVG: 37.6
+          MAX: 37.8
+        ShieldSensor1:
+          MIN: 43.6
+          AVG: 43.7
+          MAX: 43.8
+        ShieldSensor2:
+          MIN: 41.5
+          AVG: 41.6
+          MAX: 41.7
+        TurretSensor1:
+          MIN: 232
+          AVG: 232
+          MAX: 232
+        TurretSensor2:
+          MIN: 232
+          AVG: 232
+          MAX: 232
+        CCRSensor1:
+          MIN: 2707
+          AVG: 2708
+          MAX: 2709
+        CCRSensor2:
+          MIN: 3571
+          AVG: 3571
+          MAX: 3571
+        CCRSensor3:
+          MIN: 3571
+          AVG: 3571
+          MAX: 3571
+        CCRSensor4:
+          MIN: 4.2
+          AVG: 4.3
+          MAX: 4.4
+        SwtHtrRes1:
+          MIN: 127.4
+          AVG: 127.4
+          MAX: 127.4
+        QuhHtrRes1:
+          MIN: 21.5
+          AVG: 21.5
+          MAX: 21.5
+        QuhHtrRes2:
+          MIN: 21.8
+          AVG: 21.8
+          MAX: 21.8
+        AveragePower:
+          MIN: 0.012
+          AVG: 0.0413
+          MAX: 0.074
+        BatteryVolts:
+          MIN: 27.8
+          AVG: 27.8
+          MAX: 27.8
+        BatteryPressHTR:
+          MIN: 0
+          AVG: 12.5
+          MAX: 20
+        ERDUButtons:
+          MIN: 1.22
+          AVG: 1.22
+          MAX: 1.22
+        FieldCurrent:
+          MIN: 686.08
+          AVG: 686.08
+          MAX: 686.08
+        HeStatus:
+          OK: 360
+        BatteryStatus:
+          OK: 360
+        BatteryPressCompressor:
+          'ON': 360
+      secondary:
+        data_points: 360
+        Temp:
+          MIN: 20.7
+          AVG: 21
+          MAX: 21.3
+        Press:
+          MIN: 5.6
+          AVG: 5.7
+          MAX: 5.8
+      tempHumSensor1:
+        data_points: 30
+        Temp:
+          MIN: 20.9
+          AVG: 21.2
+          MAX: 21.5
+        Hum:
+          MIN: 55.2
+          AVG: 56.7
+          MAX: 58.2
+      tempHumSensor2:
+        data_points: 30
+        Temp:
+          MIN: 23.5
+          AVG: 23.9
+          MAX: 24.3
+        Hum:
+          MIN: 48.1
+          AVG: 49
+          MAX: 49.9
+      batteryVolts: null
+    - DeviceID: a1b2c3d4e5f60718293a4b5c6d7e8f90
+      date_time: '2026-12-01T15:00:00Z'
+      mr:
+        data_points: 360
+        HeLevel1:
+          MIN: 68.25
+          AVG: 68.3
+          MAX: 68.35
+        He0:
+          MIN: 794
+          AVG: 794
+          MAX: 794
+        He100:
+          MIN: 4
+          AVG: 4
+          MAX: 4
+        HeAlarmStart:
+          MIN: 40
+          AVG: 40
+          MAX: 40
+        HeAlarmEnd:
+          MIN: 50
+          AVG: 50
+          MAX: 50
+        HeWarningStart:
+          MIN: 50
+          AVG: 50
+          MAX: 50
+        HeWarningEnd:
+          MIN: 52
+          AVG: 52
+          MAX: 52
+        MagpsiA:
+          MIN: 15.31
+          AVG: 15.32
+          MAX: 15.33
+        ColdHeadSensor1Temperature:
+          MIN: 37.4
+          AVG: 37.6
+          MAX: 37.8
+        ShieldSensor1:
+          MIN: 43.7
+          AVG: 43.8
+          MAX: 43.9
+        ShieldSensor2:
+          MIN: 41.6
+          AVG: 41.7
+          MAX: 41.8
+        TurretSensor1:
+          MIN: 232
+          AVG: 232
+          MAX: 232
+        TurretSensor2:
+          MIN: 232
+          AVG: 232
+          MAX: 232
+        CCRSensor1:
+          MIN: 2707
+          AVG: 2708
+          MAX: 2709
+        CCRSensor2:
+          MIN: 3571
+          AVG: 3571
+          MAX: 3571
+        CCRSensor3:
+          MIN: 3571
+          AVG: 3571
+          MAX: 3571
+        CCRSensor4:
+          MIN: 4.2
+          AVG: 4.3
+          MAX: 4.4
+        SwtHtrRes1:
+          MIN: 127.4
+          AVG: 127.4
+          MAX: 127.4
+        QuhHtrRes1:
+          MIN: 21.5
+          AVG: 21.5
+          MAX: 21.5
+        QuhHtrRes2:
+          MIN: 21.8
+          AVG: 21.8
+          MAX: 21.8
+        AveragePower:
+          MIN: 0.012
+          AVG: 0.0413
+          MAX: 0.074
+        BatteryVolts:
+          MIN: 27.8
+          AVG: 27.8
+          MAX: 27.8
+        BatteryPressHTR:
+          MIN: 0
+          AVG: 12.5
+          MAX: 20
+        ERDUButtons:
+          MIN: 1.22
+          AVG: 1.22
+          MAX: 1.22
+        FieldCurrent:
+          MIN: 686.08
+          AVG: 686.08
+          MAX: 686.08
+        HeStatus:
+          OK: 360
+        BatteryStatus:
+          OK: 360
+        BatteryPressCompressor:
+          'ON': 352
+          'OFF': 8
+      secondary:
+        data_points: 360
+        Temp:
+          MIN: 20.8
+          AVG: 21.1
+          MAX: 21.4
+        Press:
+          MIN: 5.6
+          AVG: 5.7
+          MAX: 5.8
+      tempHumSensor1:
+        data_points: 30
+        Temp:
+          MIN: 21
+          AVG: 21.3
+          MAX: 21.6
+        Hum:
+          MIN: 55.2
+          AVG: 56.7
+          MAX: 58.2
+      tempHumSensor2:
+        data_points: 30
+        Temp:
+          MIN: 23.6
+          AVG: 24
+          MAX: 24.4
+        Hum:
+          MIN: 48.1
+          AVG: 49
+          MAX: 49.9
+      batteryVolts: null
+  paginacao:
+    limite: 2
+    proximo_cursor: eyJkIjoiMjAyNi0xMi0wMVQxNDowMDowMFoiLCJlIjoiYTFiMiJ9

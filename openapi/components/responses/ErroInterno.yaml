@@ -1,0 +1,11 @@
+description: Falha inesperada.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Erro.yaml
+    example:
+      erro:
+        codigo: erro_interno
+        mensagem: >-
+          Erro interno. Tente de novo; se persistir, fale com a equipe MR
+          Monitor.

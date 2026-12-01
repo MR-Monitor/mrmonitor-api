@@ -1,0 +1,9 @@
+description: Parâmetro inválido, período longo demais ou cursor inválido.
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Erro.yaml
+    example:
+      erro:
+        codigo: periodo_muito_longo
+        mensagem: Com agrupar_em=5min, o período máximo é de 7 dias.

@@ -1,0 +1,8 @@
+name: X-MRMonitor-Tentativa
+in: header
+required: true
+description: Número da tentativa de entrega, começando em 1.
+schema:
+  type: integer
+  minimum: 1
+  maximum: 9

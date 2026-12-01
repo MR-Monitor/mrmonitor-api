@@ -1,0 +1,38 @@
+get:
+  tags:
+    - Leituras
+  operationId: historicoDeLeiturasDoEquipamento
+  summary: Histórico de leituras do equipamento
+  description: Leituras agrupadas de um equipamento, ordenadas por `date_time`.
+  parameters:
+    - $ref: ../components/parameters/unidade_id.yaml
+    - $ref: ../components/parameters/equipamento_id.yaml
+    - $ref: ../components/parameters/data_inicio.yaml
+    - $ref: ../components/parameters/data_fim.yaml
+    - $ref: ../components/parameters/agrupar_em.yaml
+    - $ref: ../components/parameters/limite.yaml
+    - $ref: ../components/parameters/cursor.yaml
+  responses:
+    '200':
+      description: Página de pontos do histórico.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/HistoricoDeLeituras.yaml
+          examples:
+            HistoricoDeLeiturasDoEquipamento:
+              $ref: ../components/examples/HistoricoDeLeiturasDoEquipamento.yaml
+    '400':
+      $ref: ../components/responses/RequisicaoInvalida.yaml
+    '401':
+      $ref: ../components/responses/NaoAutenticado.yaml
+    '403':
+      $ref: ../components/responses/AcessoBloqueado.yaml
+    '404':
+      $ref: ../components/responses/NaoEncontrado.yaml
+    '429':
+      $ref: ../components/responses/LimiteExcedido.yaml
+    '500':
+      $ref: ../components/responses/ErroInterno.yaml
+    '503':
+      $ref: ../components/responses/Indisponivel.yaml

@@ -1,0 +1,7 @@
+name: X-MRMonitor-Timestamp
+in: header
+required: true
+description: Momento do envio, em segundos Unix. Recuse se tiver mais de 5 minutos.
+schema:
+  type: integer
+example: 1796135530

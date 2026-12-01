@@ -1,0 +1,10 @@
+name: data_inicio
+in: query
+required: false
+description: |
+  Início do período (incluído), RFC 3339 com fuso. Padrão: 24 horas
+  antes de `data_fim`.
+schema:
+  type: string
+  format: date-time
+example: '2026-12-01T00:00:00-03:00'

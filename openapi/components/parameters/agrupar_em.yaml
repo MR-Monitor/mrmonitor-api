@@ -1,0 +1,25 @@
+name: agrupar_em
+in: query
+required: false
+description: |
+  Tamanho de cada intervalo do histórico. O período máximo da requisição
+  depende dele; acima disso, a resposta é **400** (`periodo_muito_longo`).
+
+  | `agrupar_em` | Período máximo |
+  |---|---|
+  | `1min` | 1 dia |
+  | `5min` (padrão) | 7 dias |
+  | `15min` | 31 dias |
+  | `1h` | 92 dias |
+  | `1d` | 366 dias |
+
+  O `1d` usa o dia de Fortaleza (UTC−3).
+schema:
+  type: string
+  enum:
+    - 1min
+    - 5min
+    - 15min
+    - 1h
+    - 1d
+  default: 5min

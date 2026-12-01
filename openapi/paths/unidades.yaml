@@ -1,0 +1,29 @@
+get:
+  tags:
+    - Cadastros
+  operationId: listarUnidades
+  summary: Listar unidades
+  description: >-
+    Todas as unidades da conta da chave.
+  parameters:
+    - $ref: ../components/parameters/limite.yaml
+    - $ref: ../components/parameters/cursor.yaml
+  responses:
+    '200':
+      description: Página de unidades.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/ListaDeUnidades.yaml
+    '400':
+      $ref: ../components/responses/RequisicaoInvalida.yaml
+    '401':
+      $ref: ../components/responses/NaoAutenticado.yaml
+    '403':
+      $ref: ../components/responses/AcessoBloqueado.yaml
+    '429':
+      $ref: ../components/responses/LimiteExcedido.yaml
+    '500':
+      $ref: ../components/responses/ErroInterno.yaml
+    '503':
+      $ref: ../components/responses/Indisponivel.yaml

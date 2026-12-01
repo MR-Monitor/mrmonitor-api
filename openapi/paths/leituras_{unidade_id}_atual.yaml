@@ -1,0 +1,33 @@
+get:
+  tags:
+    - Leituras
+  operationId: leituraAtualDaUnidade
+  summary: Leitura atual da unidade
+  description: >-
+    Última leitura de cada grupo, para cada equipamento da unidade, em ordem de
+    `DeviceID`. Se o `ServerTimestamp` mais recente entre os grupos tem mais de
+    5 minutos, o equipamento está sem comunicação.
+  parameters:
+    - $ref: ../components/parameters/unidade_id.yaml
+  responses:
+    '200':
+      description: Última leitura de cada equipamento.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/ListaDeLeiturasAtuais.yaml
+          examples:
+            LeiturasAtuaisDaUnidade:
+              $ref: ../components/examples/LeiturasAtuaisDaUnidade.yaml
+    '401':
+      $ref: ../components/responses/NaoAutenticado.yaml
+    '403':
+      $ref: ../components/responses/AcessoBloqueado.yaml
+    '404':
+      $ref: ../components/responses/NaoEncontrado.yaml
+    '429':
+      $ref: ../components/responses/LimiteExcedido.yaml
+    '500':
+      $ref: ../components/responses/ErroInterno.yaml
+    '503':
+      $ref: ../components/responses/Indisponivel.yaml

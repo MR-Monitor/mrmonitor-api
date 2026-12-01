@@ -1,0 +1,34 @@
+get:
+  tags:
+    - Cadastros
+  operationId: listarEquipamentos
+  summary: Listar equipamentos
+  description: >-
+    Equipamentos de todas as unidades da conta, ordenados por `mrSerial`. Com
+    `unidade_id`, só os daquela unidade. O cadastro muda pouco: consulte uma
+    vez por dia.
+  parameters:
+    - $ref: ../components/parameters/unidade_id_filtro.yaml
+    - $ref: ../components/parameters/limite.yaml
+    - $ref: ../components/parameters/cursor.yaml
+  responses:
+    '200':
+      description: Página de equipamentos.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/ListaDeEquipamentos.yaml
+    '400':
+      $ref: ../components/responses/RequisicaoInvalida.yaml
+    '401':
+      $ref: ../components/responses/NaoAutenticado.yaml
+    '403':
+      $ref: ../components/responses/AcessoBloqueado.yaml
+    '404':
+      $ref: ../components/responses/NaoEncontrado.yaml
+    '429':
+      $ref: ../components/responses/LimiteExcedido.yaml
+    '500':
+      $ref: ../components/responses/ErroInterno.yaml
+    '503':
+      $ref: ../components/responses/Indisponivel.yaml

@@ -31,34 +31,11 @@ properties:
       - variation
       - disconnection
       - serialDisconnection
-    description: >
-      - `pre_alarm`: o campo entrou na faixa de pré-alarme da regra, perto do
-      limite. Se continuar nela por 15 min (`MagpsiA`) ou 30 min (temperatura e
-      umidade das salas), ou se passar do limite, vira `alarm` com o mesmo `id`.
-      Se o valor normalizar antes, encerra como `pre_alarm`.
-
-      - `alarm`: um campo passou do limite da regra (`incidentName`).
-
-      - `critical_alarm`: o campo passou do limite crítico da regra. Um alerta
-      ativo pode trocar entre `alarm` e `critical_alarm` sem mudar de `id`.
-
-      - `pre_variation`: variação do shield em observação (`ShieldSensor1_v3` e
-      `ShieldSensor2_v3`). Se durar 3 dias, vira `variation` e encerra; se o
-      valor voltar antes, encerra como `pre_variation`.
-
-      - `variation`: mudança brusca em relação a `reference`. Já vem encerrado:
-      é um aviso pontual (`HeLevel1_v03`) ou uma `pre_variation` confirmada.
-
-      - `disconnection`: o MR Monitor ficou mais de 5 min sem receber dados do
-      gateway. Sem `param`, `incidentName` e `value`; traz `lastTimestamp`.
-      Enquanto está ativo, nenhuma regra do equipamento é avaliada: os outros
-      alertas ativos ficam como estavam até os dados voltarem.
-
-      - `serialDisconnection`: o gateway está no ar, mas sem dados da Msup. Sem
-      `param`, `incidentName` e `value`; traz `connection`. Ao abrir, encerra
-      os outros alertas ativos do equipamento com `endCause:
-      serialDisconnection`. Enquanto está ativo, as regras dos campos da Msup
-      (grupo `mr`) não são avaliadas; as do secundário e das salas continuam.
+    description: >-
+      Tipo do alerta. Pode mudar sem mudar o `id`: `pre_alarm` → `alarm`,
+      `alarm` ↔ `critical_alarm`, `pre_variation` → `variation`. Quando cada
+      tipo abre e encerra está na tabela **Tipos de alerta**, na seção
+      **Alertas**.
     example: critical_alarm
   param:
     type: string

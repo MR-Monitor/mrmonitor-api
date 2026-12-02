@@ -1,4 +1,4 @@
-description: Fonte de dados fora do ar.
+description: Serviço fora do ar. Tente de novo em instantes.
 content:
   application/json:
     schema:

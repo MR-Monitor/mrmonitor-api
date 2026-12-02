@@ -28,41 +28,49 @@ info:
 
     - Chave ausente, inválida ou revogada: **401**. Conta bloqueada: **403**.
     - Unidade ou equipamento de outra conta: **404**, como se não existisse.
-    - Limite de 60 requisições por minuto por chave. Acima disso: **429**, com o
-      cabeçalho `Retry-After` (segundos a esperar).
+    - Mais de 60 requisições por minuto na mesma chave: **429** (veja
+      **Limites**).
 
-    # Paginação
+    # Paginação, datas e limites
+
+    Regras que valem para todas as rotas.
+
+    ## Paginação
 
     `GET /unidades`, `GET /equipamentos` e as rotas de histórico são paginadas
     por cursor:
 
     - `limite`: itens por página, de 1 a 1000 (padrão 100).
-    - `cursor`: o `paginacao.proximo_cursor` da página anterior. Na primeira
-      página, não envie. `null` quer dizer que não há mais páginas.
-    - Nas páginas seguintes, envie só `cursor` (e `limite`, se quiser mudar).
+    - `cursor`: o `paginacao.proximo_cursor` da página anterior. Não envie na
+      primeira página. `proximo_cursor` igual a `null` quer dizer que não há
+      mais páginas.
+    - Nas páginas seguintes, envie só `cursor` (e `limite`, se quiser mudar). O
+      período e o `agrupar_em` vêm do cursor; se forem enviados de novo, precisam
+      ser os mesmos da primeira página.
 
     As rotas `.../atual` não são paginadas: devolvem tudo de uma vez.
 
-    # Datas
+    ## Datas
 
     - `data_inicio` e `data_fim` seguem a RFC 3339, com fuso:
       `2026-12-01T00:00:00-03:00`. Na URL, o `+` de um fuso positivo vai
       codificado (`%2B`).
-    - O período inclui `data_inicio` e exclui `data_fim`. Sem os dois, valem as
-      últimas 24 horas.
+    - O período inclui `data_inicio` e exclui `data_fim`.
+    - Sem `data_fim`, vale o momento da requisição. Sem `data_inicio`, vale 24
+      horas antes de `data_fim`.
     - As datas das respostas vêm em UTC.
 
-    # Limites
+    ## Limites
 
     | Item | Limite |
     |---|---|
-    | Requisições | 60 por minuto por chave |
+    | Requisições | 60 por minuto por chave. Acima disso, **429** com o cabeçalho `Retry-After` (segundos a esperar) |
     | Itens por página | 1 a 1000 (padrão 100) |
-    | Período dos históricos sem `data_inicio` e `data_fim` | últimas 24 horas |
-    | Período máximo do histórico de leituras | 1 dia (`1min`), 7 dias (`5min`), 31 dias (`15min`), 92 dias (`1h`), 366 dias (`1d`) |
-    | Chaves ativas por conta | 2, para trocar a chave sem parada |
+    | Período do histórico de leituras | Depende do `agrupar_em`: 1 dia (`1min`), 7 dias (`5min`), 31 dias (`15min`), 92 dias (`1h`), 366 dias (`1d`) |
+    | Período do histórico de alertas | Sem máximo |
+    | Chaves ativas por conta | 2, para trocar a chave sem parar a integração |
     | Resposta ao webhook | 2xx em até 10 segundos |
-    | Novas tentativas do webhook | até 9, em cerca de 24 horas |
+    | Entregas do webhook | Até 9 tentativas, em cerca de 24 horas |
     | Validade da assinatura do webhook | 5 minutos |
 
     # Erros
@@ -95,34 +103,71 @@ tags:
     description: Leitura atual e histórico das leituras dos equipamentos.
   - name: Alertas
     description: |
-      Alertas ativos e histórico de alertas.
+      Alertas ativos e histórico de alertas. Um alerta mantém o mesmo `id` do
+      início ao fim, mesmo quando o `type` muda.
 
-      **Regras (`incidentName`).** Os limites são os padrões e podem ser
-      ajustados por equipamento. A orientação é a que o painel do MR Monitor
-      mostra junto do alerta.
+      ## Tipos de alerta
 
-      - **`HeLevel1_lte60`**: Nível de hélio (`HeLevel1`, %). `alarm` ≤ 60; `critical_alarm` ≤ 40. *Orientação:* Alarme: é sugerida a recarga de hélio líquido. Crítico: acione o serviço técnico responsável.
-      - **`HeLevel1_v03`**: Nível de hélio (`HeLevel1`, %). `variation`: caiu 0,3 ponto ou mais em relação a `reference`. *Orientação:* Se a perda não for justificável, chame o serviço técnico.
-      - **`PressCompressor_OFF`**: Compressor (`BatteryPressCompressor`). `alarm`: `OFF`. *Orientação:* Compressor e cold head parados. Verifique o chiller; se ele não estiver operando normalmente, acione o serviço técnico responsável.
-      - **`ColdHead_lt20`**: Cold head (`ColdHeadSensor1Temperature`, K). `alarm` < 20. *Orientação:* Acione o serviço técnico responsável.
-      - **`ColdHead_gt50`**: Cold head (`ColdHeadSensor1Temperature`, K). `alarm` > 50; `critical_alarm` ≥ 80. *Orientação:* Verifique se há falta de energia ou problema no chiller. Se não resolver, acione o serviço técnico responsável.
-      - **`ShieldSensor1_gt50`, `ShieldSensor2_gt50`**: Shield L e B (`ShieldSensor1`, `ShieldSensor2`, K). `alarm` > 50; `critical_alarm` ≥ 80. Encerra depois de 3 min de valor normal. *Orientação:* Verifique se há falta de energia ou problema no chiller. Se não resolver, acione o serviço técnico responsável.
-      - **`ShieldSensor1_v3`, `ShieldSensor2_v3`**: Shield L e B (`ShieldSensor1`, `ShieldSensor2`, K). `pre_variation`: subiu 2 K ou mais em relação a `reference`. Vira `variation` se continuar assim por 3 dias.
-      - **`MagpsiA_lt1529`**: Pressão do magneto (`MagpsiA`, psiA). `pre_alarm` < 15,28; `alarm` se continuar assim por 15 min. *Orientação:* Acione o serviço técnico responsável.
-      - **`MagpsiA_gt1533`**: Pressão do magneto (`MagpsiA`, psiA). `pre_alarm` acima de 15,33 até 15,34 (vira `alarm` depois de 15 min); `alarm` > 15,34; `critical_alarm` ≥ 16. *Orientação:* Verifique se há falta de energia ou problema no chiller. Se não resolver, acione o serviço técnico responsável.
-      - **`AveragePower_gte081`**: Potência média do aquecedor (`AveragePower`, W). `alarm` ≥ 0,81. *Orientação:* Acione o serviço técnico responsável.
-      - **`RealBatteryVolts_lt24`**: Bateria da Msup no teste (`RealBatteryVolts`, V). `alarm` < 24; `critical_alarm` < 23.
-      - **`RealBatteryVolts_gt30`**: Bateria da Msup no teste (`RealBatteryVolts`, V). `alarm` > 30.
-      - **`ExtTemp1_lt18`, `ExtTemp2_lt18`**: Temperatura da sala de exames e da sala técnica (`ExtTemp1`, `ExtTemp2`, °C). `pre_alarm` de 16 a 18; `alarm` < 16 ou depois de 30 min em pré-alarme.
-      - **`ExtTemp1_gte22`, `ExtTemp2_gte22`**: Temperatura da sala de exames e da sala técnica (`ExtTemp1`, `ExtTemp2`, °C). `pre_alarm` de 22 a 24; `alarm` ≥ 24 ou depois de 30 min em pré-alarme.
-      - **`ExtHum1_lt40`, `ExtHum2_lt40`**: Umidade da sala de exames e da sala técnica (`ExtHum1`, `ExtHum2`, %). `pre_alarm` de 39 a 40; `alarm` < 39 ou depois de 30 min em pré-alarme.
-      - **`ExtHum1_gte60`, `ExtHum2_gte60`**: Umidade da sala de exames e da sala técnica (`ExtHum1`, `ExtHum2`, %). `pre_alarm` de 60 a 65; `alarm` ≥ 65 ou depois de 30 min em pré-alarme.
-      - **`SecondaryTemp_lt17`**: Temperatura do secundário (`SecondaryTemp`, °C). `alarm` < 17.
-      - **`SecondaryTemp_gt229`**: Temperatura do secundário (`SecondaryTemp`, °C). `alarm` > 22,9; `critical_alarm` > 26.
-      - **`SecondaryPress_lt45`**: Pressão do secundário (`SecondaryPress`, bar). `alarm` < 4,5; `critical_alarm` < 4. Encerra depois de 3 min de valor normal.
-      - **`SecondaryPress_gt6`**: Pressão do secundário (`SecondaryPress`, bar). `alarm` > 6; `critical_alarm` > 6,9. Encerra depois de 3 min de valor normal.
+      | `type` | Quando abre | Quando encerra |
+      |---|---|---|
+      | `pre_alarm` | O campo entra na faixa de pré-alarme da regra, perto do limite. | Vira `alarm`, com o mesmo `id`, se continuar na faixa por 15 min (`MagpsiA`) ou 30 min (temperatura e umidade das salas), ou se passar do limite. Se o valor normalizar antes, encerra como `pre_alarm`. |
+      | `alarm` | O campo passa do limite da regra. | Quando o valor volta ao normal. Enquanto ativo, pode virar `critical_alarm` e voltar, sem mudar de `id`. |
+      | `critical_alarm` | O campo passa do limite crítico da regra. | Como o `alarm`. |
+      | `pre_variation` | O shield sobe 2 K ou mais em relação a `reference` (`ShieldSensor1_v3`, `ShieldSensor2_v3`). | Se continuar assim por 3 dias, vira `variation` e encerra. Se o valor voltar antes, encerra como `pre_variation`. |
+      | `variation` | Mudança brusca em relação a `reference`. | Já vem encerrado: é o aviso pontual de `HeLevel1_v03` ou uma `pre_variation` confirmada. |
+      | `disconnection` | O MR Monitor fica mais de 5 min sem receber dados do gateway. Traz `lastTimestamp`. | Quando os dados do gateway voltam. |
+      | `serialDisconnection` | O gateway está no ar, mas sem dados da Msup. Traz `connection`. | Quando a Msup volta a mandar dados, com `endCause: serialDisconnection`. |
 
-      Os alertas `disconnection` e `serialDisconnection` não têm `incidentName`.
+      - `disconnection` e `serialDisconnection` não têm `param`,
+        `incidentName` nem `value`.
+      - Enquanto um `disconnection` está ativo, nenhuma regra do equipamento é
+        avaliada: os outros alertas ativos ficam como estavam até os dados
+        voltarem.
+      - Quando um `serialDisconnection` abre, os outros alertas ativos do
+        equipamento encerram com `endCause: serialDisconnection`, mesmo que o
+        valor continue fora do limite. Enquanto ele está ativo, as regras do
+        grupo `mr` não são avaliadas; as do secundário e das salas continuam.
+
+      ## Regras (`incidentName`)
+
+      Os limites são os padrões e podem ser ajustados por equipamento.
+
+      | Regra | Campo | Quando abre |
+      |---|---|---|
+      | `HeLevel1_lte60` | Nível de hélio (%) | `alarm` ≤ 60; `critical_alarm` ≤ 40 |
+      | `HeLevel1_v03` | Nível de hélio (%) | `variation`: caiu 0,3 ponto ou mais em relação a `reference` |
+      | `PressCompressor_OFF` | Compressor | `alarm`: `OFF` |
+      | `ColdHead_lt20` | Cold head (K) | `alarm` < 20 |
+      | `ColdHead_gt50` | Cold head (K) | `alarm` > 50; `critical_alarm` ≥ 80 |
+      | `ShieldSensor1_gt50`, `ShieldSensor2_gt50` | Shield L e B (K) | `alarm` > 50; `critical_alarm` ≥ 80. Encerra depois de 3 min de valor normal |
+      | `ShieldSensor1_v3`, `ShieldSensor2_v3` | Shield L e B (K) | `pre_variation`: subiu 2 K ou mais em relação a `reference`. Vira `variation` se continuar assim por 3 dias |
+      | `MagpsiA_lt1529` | Pressão do magneto (psiA) | `pre_alarm` < 15,28; `alarm` se continuar assim por 15 min |
+      | `MagpsiA_gt1533` | Pressão do magneto (psiA) | `pre_alarm` acima de 15,33 até 15,34 (vira `alarm` depois de 15 min); `alarm` > 15,34; `critical_alarm` ≥ 16 |
+      | `AveragePower_gte081` | Potência média do aquecedor (W) | `alarm` ≥ 0,81 |
+      | `RealBatteryVolts_lt24` | Bateria da Msup no teste (V) | `alarm` < 24; `critical_alarm` < 23 |
+      | `RealBatteryVolts_gt30` | Bateria da Msup no teste (V) | `alarm` > 30 |
+      | `ExtTemp1_lt18`, `ExtTemp2_lt18` | Temperatura da sala (°C) | `pre_alarm` de 16 a 18; `alarm` < 16 ou depois de 30 min em pré-alarme |
+      | `ExtTemp1_gte22`, `ExtTemp2_gte22` | Temperatura da sala (°C) | `pre_alarm` de 22 a 24; `alarm` ≥ 24 ou depois de 30 min em pré-alarme |
+      | `ExtHum1_lt40`, `ExtHum2_lt40` | Umidade da sala (%) | `pre_alarm` de 39 a 40; `alarm` < 39 ou depois de 30 min em pré-alarme |
+      | `ExtHum1_gte60`, `ExtHum2_gte60` | Umidade da sala (%) | `pre_alarm` de 60 a 65; `alarm` ≥ 65 ou depois de 30 min em pré-alarme |
+      | `SecondaryTemp_lt17` | Temperatura do secundário (°C) | `alarm` < 17 |
+      | `SecondaryTemp_gt229` | Temperatura do secundário (°C) | `alarm` > 22,9; `critical_alarm` > 26 |
+      | `SecondaryPress_lt45` | Pressão do secundário (bar) | `alarm` < 4,5; `critical_alarm` < 4. Encerra depois de 3 min de valor normal |
+      | `SecondaryPress_gt6` | Pressão do secundário (bar) | `alarm` > 6; `critical_alarm` > 6,9. Encerra depois de 3 min de valor normal |
+
+      O campo lido vem em `param` no alerta. Nas regras das salas, `1` é a sala
+      de exames e `2`, a sala técnica.
+
+      **Orientação.** É o texto que o painel do MR Monitor mostra junto do
+      alerta. As regras que não estão aqui não têm orientação no painel.
+
+      | Regras | Orientação |
+      |---|---|
+      | `HeLevel1_lte60` | Alarme: é sugerida a recarga de hélio líquido. Crítico: acione o serviço técnico responsável. |
+      | `HeLevel1_v03` | Se a perda não for justificável, chame o serviço técnico. |
+      | `PressCompressor_OFF` | Compressor e cold head parados. Verifique o chiller; se ele não estiver operando normalmente, acione o serviço técnico responsável. |
+      | `ColdHead_gt50`, `ShieldSensor1_gt50`, `ShieldSensor2_gt50`, `MagpsiA_gt1533` | Verifique se há falta de energia ou problema no chiller. Se não resolver, acione o serviço técnico responsável. |
+      | `ColdHead_lt20`, `MagpsiA_lt1529`, `AveragePower_gte081` | Acione o serviço técnico responsável. |
   - name: Eventos do webhook
     description: |
       Chamadas que o MR Monitor faz na URL do cliente quando um alerta abre,
@@ -142,10 +187,10 @@ tags:
       minutos.
 
       **Entrega.** Responda 2xx em até 10 segundos. Outra resposta, ou nenhuma,
-      gera nova tentativa: até 9 em cerca de 24 horas (1 min, 5 min, 15 min,
-      1 h, 2 h, 4 h, 8 h e 8 h). O mesmo evento pode chegar mais de uma vez
-      (ignore `X-MRMonitor-Evento-Id` repetido) e fora de ordem (use `DeviceID`
-      e `id` do alerta).
+      gera nova tentativa depois de 1 min, 5 min, 15 min, 1 h, 2 h, 4 h, 8 h e
+      8 h: até 9 tentativas no total, em cerca de 24 horas. O mesmo evento pode
+      chegar mais de uma vez (ignore `X-MRMonitor-Evento-Id` repetido) e fora de
+      ordem (use `DeviceID` e `id` do alerta).
 paths:
   /unidades:
     $ref: paths/unidades.yaml

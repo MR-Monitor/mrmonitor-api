@@ -1,13 +1,8 @@
 type: object
 required:
-  - DeviceID
   - Timestamp
   - ServerTimestamp
 properties:
-  DeviceID:
-    type: string
-    example: a1b2c3d4e5f60718293a4b5c6d7e8f90
-    description: Equipamento da leitura.
   Timestamp:
     type: string
     format: date-time

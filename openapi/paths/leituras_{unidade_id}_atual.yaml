@@ -5,8 +5,9 @@ get:
   summary: Leitura atual da unidade
   description: >-
     Última leitura de cada grupo, para cada equipamento da unidade, em ordem de
-    `DeviceID`. Se o `ServerTimestamp` mais recente entre os grupos tem mais de
-    5 minutos, o equipamento está sem comunicação.
+    `DeviceID`. Se o `ServerTimestamp` mais recente entre os grupos tiver mais
+    de 5 minutos, o equipamento está sem comunicação (o mesmo critério do alerta
+    `disconnection`).
   parameters:
     - $ref: ../components/parameters/unidade_id.yaml
   responses:

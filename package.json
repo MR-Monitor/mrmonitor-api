@@ -6,7 +6,7 @@
   "scripts": {
     "lint": "redocly lint",
     "bundle": "redocly bundle mrmonitor@v1 -o dist/openapi.yaml",
-    "build": "redocly build-docs mrmonitor@v1 -o dist/index.html",
+    "build": "redocly build-docs mrmonitor@v1 -o dist/index.html -t docs.hbs",
     "check": "npm run lint && npm run bundle && npm run build",
     "docs": "npm run build && python3 -m http.server 8080 -d dist",
     "mock": "npm run bundle && prism mock -h 127.0.0.1 -p 4010 dist/openapi.yaml"

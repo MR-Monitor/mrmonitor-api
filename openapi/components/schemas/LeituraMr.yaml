@@ -79,6 +79,7 @@ allOf:
         type:
           - string
           - 'null'
+        description: 'Status da pressão do magneto, como a Msup envia (ex.: `OK`, `ALARM`).'
         example: OK
       ColdHeadSensor1Temperature:
         type:
@@ -91,7 +92,9 @@ allOf:
           - string
           - 'null'
         example: OK
-        description: Não existe em alguns modelos de Msup.
+        description: >-
+          Status do sensor do cold head, como a Msup envia (ex.: `OK`). Não
+          existe em alguns modelos de Msup.
       ShieldSensor1:
         type:
           - number
@@ -108,73 +111,87 @@ allOf:
         type:
           - string
           - 'null'
+        description: 'Status do shield, como a Msup envia (ex.: `OK`, `ALARM`).'
         example: OK
       TurretSensor1:
         type:
           - number
           - 'null'
+        description: Campo `Turret Sensor 1` da Msup, sem a unidade.
         example: 232
       TurretSensor2:
         type:
           - number
           - 'null'
+        description: Campo `Turret Sensor 2` da Msup, sem a unidade.
         example: 232
       TurretStatus:
         type:
           - string
           - 'null'
+        description: 'Status do turret, como a Msup envia (ex.: `OK`, `ALARM`).'
         example: OK
       CCRSensor1:
         type:
           - number
           - 'null'
+        description: Campo `CCR Sensor 1` da Msup, sem a unidade.
         example: 2708
       CCRSensor2:
         type:
           - number
           - 'null'
+        description: Campo `CCR Sensor 2` da Msup, sem a unidade.
         example: 3571
       CCRSensor3:
         type:
           - number
           - 'null'
+        description: Campo `CCR Sensor 3` da Msup, sem a unidade.
         example: 3571
       CCRSensor4:
         type:
           - number
           - 'null'
+        description: Campo `CCR Sensor 4` da Msup, sem a unidade.
         example: 4.3
       SwtHtrRes1:
         type:
           - number
           - 'null'
+        description: Campo `SwtHtr Res 1` da Msup, sem a unidade.
         example: 127.4
       QuhHtrRes1:
         type:
           - number
           - 'null'
+        description: Campo `QuhHtr Res 1` da Msup, sem a unidade.
         example: 21.5
       QuhHtrRes2:
         type:
           - number
           - 'null'
+        description: Campo `QuhHtr Res 2` da Msup, sem a unidade.
         example: 21.8
       AveragePower:
         type:
           - number
           - 'null'
-        description: Potência média do heater (W).
+        description: Potência média do aquecedor (W).
         example: 0.041
       AveragePowerStatus:
         type:
           - string
           - 'null'
+        description: 'Status da potência média do aquecedor, como a Msup envia (ex.: `OK`, `ALARM`).'
         example: OK
       AveragePowerEPMStatus:
         type:
           - string
           - 'null'
-        description: Só em alguns modelos (`ON` ou `OFF`).
+        description: >-
+          Campo `Average Power EPM Status` da Msup (`ON` ou `OFF`). Só em alguns
+          modelos de Msup.
         example: 'ON'
       BatteryVolts:
         type:
@@ -187,24 +204,26 @@ allOf:
           - string
           - 'null'
         description: >-
-          Ex.: `OK`, `ALARM`, `LOAD ALARM`, `BATTERY TEST ON` (durante o teste
-          de bateria).
+          Status da bateria da Msup (ex.: `OK`, `ALARM`, `LOAD ALARM`; `BATTERY
+          TEST ON` durante o teste de bateria).
         example: OK
       BatterySH:
         type:
           - string
           - 'null'
+        description: 'Campo `Battery SH` da Msup, como ela envia (ex.: `OFF`).'
         example: 'OFF'
       BatteryPressHTR:
         type:
           - number
           - 'null'
-        description: Heater de pressão (%).
+        description: Aquecedor de pressão (%).
         example: 20
       BatteryPressHTRStatus:
         type:
           - string
           - 'null'
+        description: Aquecedor de pressão ligado (`ON`) ou desligado (`OFF`).
         example: 'OFF'
       BatteryPressCompressor:
         type:
@@ -217,14 +236,16 @@ allOf:
           - number
           - 'null'
         description: >-
-          Não existe em alguns modelos de Msup; neles, o status vem só em
-          `ERDUButtonsStatus`.
+          Campo `ERDU Buttons` da Msup, só o número. Não existe em alguns modelos
+          de Msup; neles, o status vem só em `ERDUButtonsStatus`.
         example: 1.22
       ERDUButtonsStatus:
         type:
           - string
           - 'null'
-        description: 'Ex.: `OK`, `FAULT`, `TOO FEW BUTTONS`.'
+        description: >-
+          Status dos botões do ERDU, como a Msup envia (ex.: `OK`, `FAULT`, `TOO
+          FEW BUTTONS`).
         example: OK
       FieldCurrent:
         type:
@@ -244,9 +265,11 @@ allOf:
         type:
           - string
           - 'null'
+        description: Campo `Supervisory Time` da Msup, como ela envia (`HH:MM:SS`).
         example: '02:00:00'
       IbuttonSerial:
         type:
           - string
           - 'null'
+        description: Número de série do iButton, como a Msup envia.
         example: 0A000000ABCDEF23

@@ -15,7 +15,7 @@ properties:
   DeviceID:
     type: string
     example: a1b2c3d4e5f60718293a4b5c6d7e8f90
-    description: Equipamento.
+    description: Equipamento (o `DeviceID` de `GET /equipamentos`). Vale para todos os grupos.
   unity:
     type: string
     example: Xy7Qk2LmN9pR4sT6uV8w
